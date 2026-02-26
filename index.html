@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="div1"><button onclick="player('rock')">rock</button></div>
+    <div id="div2"><button onclick="player('paper')">paper</button></div>
+    <div id="div3"><button onclick="player('scissors')">scissors</button></div>
+    <h1 id="ans"></h1>
+    <script>
+        let math = Math.random();
+
+        function computer() {
+            if (math < 0.33) {
+                return "rock";
+            }
+            else if (math < 0.67) {
+                return "paper";
+            }
+            else {
+                return "scissors";
+            }
+        }
+
+        let div1 = document.getElementById("div1");
+        let div2 = document.getElementById("div2");
+        let div3 = document.getElementById("div3");
+
+        function player() {
+            let ans = computer();
+            let final = document.getElementById('ans');
+            const new1 = document.createElement("h1");
+            new1.textContent = ans;
+            final.appendChild(new1);
+        }
+    </script>
+</body>
+
+</html>
